@@ -19,7 +19,7 @@ namespace TestTask1.Menu
                "Что хотите сделать?\n" +
                "1 - Посмотреть свои задачи\n" +
                "2 - Изменить статус задачи\n" +
-               "0 - Выйти из аккаунта\n");
+               "0 - Выйти из аккаунта");
                 Console.Write("Введите номер действия: ");
                 string i = Console.ReadLine();
                 switch (i)
@@ -29,9 +29,10 @@ namespace TestTask1.Menu
                             Console.WriteLine("===Список задач===");
                             List<WorkTask> myTask = taskService.GetMyWorkTasks();
                             Console.WriteLine("ID задачи | ID проекта | Название | Описание | Статус");
+                            Console.WriteLine();
                             foreach (WorkTask task in myTask)
                             {
-                                Console.WriteLine(task.Id + " | " + task.ProjectId + " | " + task.Name + " | " +  task.Description + " | " + task.Status);
+                                Console.WriteLine($"{task.Id} | {task.ProjectId}  | {task.Name}  | {task.Description}  | {task.Status}");
 
                             }
                             break;
@@ -42,9 +43,10 @@ namespace TestTask1.Menu
                             Console.WriteLine("===Изменяем статус задачи===");
                             Console.WriteLine(" = Список задач = ");
                             Console.WriteLine("ID задачи | ID проекта | Название задачи | Статус");
+                            Console.WriteLine();
                             foreach (WorkTask task in taskService.GetMyWorkTasks())
                             {
-                                Console.WriteLine(task.Id + " | " + task.ProjectId + " | " + task.Name + " | " + task.Status);
+                                Console.WriteLine($"{task.Id} | {task.ProjectId}  | {task.Name}  | {task.Status}");
                             }
                             int taskId = Program.ReadInt("Введите ID задачи: ");
                             Console.WriteLine("Статусы");

@@ -13,9 +13,9 @@ namespace TestTask1.Menu
         public static User? Login(IAuthService authService)
         {
             Console.Write("Логин: ");
-            string? login = Console.ReadLine(); //ввод логина
+            string? login = Console.ReadLine(); 
             Console.Write("Пароль: ");
-            string? password = Console.ReadLine(); //ввод пароля
+            string? password = Console.ReadLine(); 
 
             User? currentUser = authService.Authenticate(login, password);
 

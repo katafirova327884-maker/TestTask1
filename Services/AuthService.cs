@@ -34,7 +34,7 @@ namespace TestTask1.Services
             {
                 return null;
             }
-            if (password == foundUser.Password) // или "если не совпадает, то null". если совпадает, то просто дальше выполнение.
+            if (password == foundUser.Password) 
             {
                 _currentUser = foundUser;
                 return foundUser;
@@ -53,7 +53,7 @@ namespace TestTask1.Services
 
         public User? CurrentUser
         {
-            get { return _currentUser; } // можно просто public User? CurrentUser => _currentUser;
+            get { return _currentUser; } 
         }
     }
 }

@@ -32,25 +32,24 @@ namespace TestTask1.Services
 
         public bool CreateWorkTask(WorkTask task)
         {
-            if (_authService.CurrentUser == null) //вошёл?
+            if (_authService.CurrentUser == null) 
             {
                 return false;
             }
-            if (_authService.CurrentUser.Role != UserRole.Manager) //менеджер?
+            if (_authService.CurrentUser.Role != UserRole.Manager) 
             {
                 return false;
             }
             
-            if (task.EmployeeId != null) //если сразу задан айди сотрудника, проверяем, есть ли такой сотрудник
+            if (task.EmployeeId != null) 
             {
                 List<User> users = _userRepository.LoadUsers();
-                if (!users.Exists(u => u.Id == task.EmployeeId)) //сотрудника нет - увы
+                if (!users.Exists(u => u.Id == task.EmployeeId)) 
                 {
                     return false;
                 }
             }
             List<WorkTask> tasks = _taskRepository.LoadWorkTasks();
-            //внести id задачи!
             if (tasks.Count() == 0)
             {
                 task.Id = 1;
@@ -66,55 +65,55 @@ namespace TestTask1.Services
         }
         public bool GiveWorkTask(int taskId, int employeeId) 
         {
-            if(_authService.CurrentUser == null) //вошёл?
+            if(_authService.CurrentUser == null) 
             {
                 return false;
             }
-            if (_authService.CurrentUser.Role != UserRole.Manager) //менеджер?
+            if (_authService.CurrentUser.Role != UserRole.Manager) 
             {
                 return false;
             }
-            List<WorkTask> tasks = _taskRepository.LoadWorkTasks(); //загружаем задачи
-            WorkTask? task = tasks.Find(t => t.Id == taskId); // поиск задачи
-            if (task == null) { return false; } // задача есть? 
-            List<User> users = _userRepository.LoadUsers();//загружаем пользователей
-            User? employee = users.Find(u => u.Id == employeeId);// поиск пользователя
-            if (employee == null || employee.Role != UserRole.Employee)//пользователя нет или это не сотрудник
+            List<WorkTask> tasks = _taskRepository.LoadWorkTasks(); 
+            WorkTask? task = tasks.Find(t => t.Id == taskId); 
+            if (task == null) { return false; } 
+            List<User> users = _userRepository.LoadUsers();
+            User? employee = users.Find(u => u.Id == employeeId);
+            if (employee == null || employee.Role != UserRole.Employee)
             {
                 return false;
             }
-            if (task.EmployeeId == employeeId) { return true; } // сотрудник уже назначен
-            task.EmployeeId = employeeId; //назначение сотрудника
-            task.Status = StatusTask.ToDo;//обновление статуса
-            _taskRepository.SaveWorkTasks(tasks);// обновляем список
+            if (task.EmployeeId == employeeId) { return true; } 
+            task.EmployeeId = employeeId; 
+            task.Status = StatusTask.ToDo;
+            _taskRepository.SaveWorkTasks(tasks);
             return true;
         }
         public List<WorkTask> GetMyWorkTasks() 
         {
-            if (_authService.CurrentUser == null) //вошёл?
+            if (_authService.CurrentUser == null) 
             {
                 return new List<WorkTask>();
             }
-            List<WorkTask> tasks = _taskRepository.LoadWorkTasks(); //загружаем
+            List<WorkTask> tasks = _taskRepository.LoadWorkTasks(); 
             List<WorkTask> currentTasks = tasks.FindAll(t => t.EmployeeId == _authService.CurrentUser.Id);
             return currentTasks; 
         }
         public bool ChangeTaskStatus(int taskId, StatusTask status) 
         {
-            if (_authService.CurrentUser == null) //вошёл?
+            if (_authService.CurrentUser == null) 
             {
                 return false;
             }
-            if (_authService.CurrentUser.Role != UserRole.Employee) //не сотрудник?
+            if (_authService.CurrentUser.Role != UserRole.Employee) 
             {
                 return false;
             }
-            List<WorkTask> tasks = _taskRepository.LoadWorkTasks(); //загружаем задачи
-            WorkTask? task = tasks.Find(t => t.Id == taskId && t.EmployeeId == _authService.CurrentUser.Id); // поиск задачи по айди и текущему пользователю
-            if (task == null) { return false; } // увы такой задачи нет
-            if (task.Status == status) { return true; } //это и так его статус
-            task.Status = status; //смена статуса
-            _taskRepository.SaveWorkTasks(tasks); //сохраняем
+            List<WorkTask> tasks = _taskRepository.LoadWorkTasks(); 
+            WorkTask? task = tasks.Find(t => t.Id == taskId && t.EmployeeId == _authService.CurrentUser.Id); 
+            if (task == null) { return false; } 
+            if (task.Status == status) { return true; } 
+            task.Status = status; 
+            _taskRepository.SaveWorkTasks(tasks); 
             return true; 
         }
 

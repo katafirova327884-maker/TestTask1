@@ -16,13 +16,13 @@ namespace TestTask1.Menu
             bool exit = false;
             while (!exit)
             {
-                Console.WriteLine(
+                Console.Write(
                "Что хотите сделать?\n" +
                "1 - Добавить задачу\n" +
                "2 - Назначить задачу сотруднику\n" +
                "3 - Зарегистрировать сотрудника\n" +
                "0 - Выйти из аккаунта\n" +
-               "Введите номер действия\n");
+               "Введите номер действия: ");
                 string i = Console.ReadLine();
                 switch (i)
                 {
@@ -30,14 +30,14 @@ namespace TestTask1.Menu
                         {
                             Console.WriteLine("===Создаём новую задачу===");
                             int projectId = Program.ReadInt("Введите ID проекта :");
-                            Console.WriteLine("Введите название задачи");
+                            Console.Write("Введите название задачи: ");
                             string name = Console.ReadLine();
                             if (string.IsNullOrWhiteSpace(name))
                             {
                                 Console.WriteLine("Название не может быть пустым");
                                 break;
                             }
-                            Console.WriteLine("Введите описание задачи");
+                            Console.Write("Введите описание задачи: ");
                             string description = Console.ReadLine();
                             if (string.IsNullOrWhiteSpace(description))
                             {
@@ -62,16 +62,18 @@ namespace TestTask1.Menu
                             Console.WriteLine("===Назначаем задачу сотруднику===");
                             Console.WriteLine(" = Список задач = ");
                             Console.WriteLine("ID задачи | ID проекта | Название задачи");
+                            Console.WriteLine();
                             foreach (WorkTask task in taskService.GetAllTasks())
                             {
-                                Console.WriteLine(task.Id + " | " + task.ProjectId + " | " + task.Name);
+                                Console.WriteLine($"{task.Id}  | {task.ProjectId}  | {task.Name}");
                             }
                             int taskId = Program.ReadInt("Введите ID задачи: ");
                             Console.WriteLine(" = Список сотрудников = ");
                             Console.WriteLine("ID сотрудника | Логин");
+                            Console.WriteLine();
                             foreach (User employee in userService.GetEmployees())
                             {
-                                Console.WriteLine(employee.Id + " | " + employee.Login);
+                                Console.WriteLine($"{employee.Id}  | {employee.Login}");
                             }
                             int employeeId = Program.ReadInt("Введите ID сотрудника: ");
                             if (taskService.GiveWorkTask(taskId, employeeId))

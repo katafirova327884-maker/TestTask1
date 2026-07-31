@@ -1,7 +1,7 @@
-﻿using System.Text.Json;// для чтения и записи джсона
-using TestTask1.Model;//для доступа к папке модель, где лежат классы и перечисления
+﻿using System.Text.Json;
+using TestTask1.Model;
 
-namespace TestTask1.Repositories; //использует пространство папки репозитория?
+namespace TestTask1.Repositories; 
 
 public interface IUserRepository
 {
@@ -16,16 +16,15 @@ public interface ITaskRepository
     void SaveWorkTasks(List<WorkTask> workTasks);
 }
 
-public class JsonRepository : IUserRepository, ITaskRepository //объявление класса
+public class JsonRepository : IUserRepository, ITaskRepository 
 {
-    readonly string _userPath = "users.json"; //собирает путь
+    readonly string _userPath = "users.json"; 
     readonly string _workTaskPath = "worktasks.json";
     
-    public List<User> LoadUsers() // метод загрузки (чтения) пользователей
+    public List<User> LoadUsers() 
     {
         if (!File.Exists(_userPath))
-        {
-            //вынести отдельно для задания начального значения
+        {          
             List<User> users = new List<User>();
             User user = new User
             {
@@ -38,30 +37,30 @@ public class JsonRepository : IUserRepository, ITaskRepository //объявле�
             SaveUsers(users);
             return users;
         }    
-        string json = File.ReadAllText(_userPath); //читаем в строку весь текст из файла
-        return JsonSerializer.Deserialize<List<User>>(json) ?? new List<User>(); // это подсмотрела, нужна помощь! напомни, что такое листы, я не могу сформулироватЬ, а значит, плохо знаю. сериализация - сохранение данных в файл (в плане, например, в играх, считывают текущее количество жизней персонажа, а если прервать сессию, то оно сохраняется, чтобы при следующем заходе не было чудесного хилла до фулл хп), десериализация - чтение из файла (снова как с играми, оно считывает значения, которые были сохранены перед выходом из игры, а не делает начальные)
+        string json = File.ReadAllText(_userPath); 
+        return JsonSerializer.Deserialize<List<User>>(json) ?? new List<User>();
     }
 
-    public void SaveUsers(List<User> users) // метод сохранения пользователей
+    public void SaveUsers(List<User> users) 
     {
         string json = JsonSerializer.Serialize(users);
-        File.WriteAllText(_userPath, json);// запись в файл, сохранение. фактически идёт перезапись всего файла, правильно ведь?
+        File.WriteAllText(_userPath, json);
     }
 
-    public List<WorkTask> LoadWorkTasks() // метод загрузки (чтения) задач
+    public List<WorkTask> LoadWorkTasks() 
     {
         if (!File.Exists(_workTaskPath))
         {
             return new List<WorkTask>();
         }
-        string json = File.ReadAllText(_workTaskPath); //читаем в строку весь текст из файла
-        return JsonSerializer.Deserialize<List<WorkTask>>(json) ?? new List<WorkTask>(); // сериализация - сохранение данных в файл , десериализация - чтение из файла
+        string json = File.ReadAllText(_workTaskPath); 
+        return JsonSerializer.Deserialize<List<WorkTask>>(json) ?? new List<WorkTask>();
     }
 
-    public void SaveWorkTasks(List<WorkTask>  workTasks) // метод сохранения задач
+    public void SaveWorkTasks(List<WorkTask>  workTasks) 
     {
-        string json = JsonSerializer.Serialize(workTasks);//сюда надо загрузить данные? тут затуп
-        File.WriteAllText(_workTaskPath, json);// запись в файл, сохранение. фактически идёт перезапись всего файла, правильно ведь?
+        string json = JsonSerializer.Serialize(workTasks);
+        File.WriteAllText(_workTaskPath, json);
     }
 }
 

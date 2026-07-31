@@ -23,6 +23,7 @@ public class Program
             Console.WriteLine("=== Главное меню ===");
             Console.WriteLine("1 - Войти");
             Console.WriteLine("0 - Завершить программу");
+            Console.Write("Ваш выбор: ");
             string? choise = Console.ReadLine(); 
             switch(choise)
             {
